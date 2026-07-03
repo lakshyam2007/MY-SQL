@@ -1,0 +1,85 @@
+create database college_db;
+
+use college_db;
+
+drop table students;
+
+create table students(
+   student_id int,
+   student_name varchar(255),
+   department varchar(255),
+   semester int,
+   cgpa float(3,2)
+   );
+
+insert into students (student_id, student_name, department, semester, cgpa)
+values 
+	('101','Rahul Sharma','Computer Engineering','1','8.50'),
+    ('102','Shubhman Gill','Computer Engineering','2','5.50'),
+    ('103','Gaju jaha','Computer Engineering','1','5.50'),
+    ('104','Sidhu Moosewala','Computer Engineering','1','9.50'),
+    ('105','Jay Dinkar','Computer Engineering','1','3.50'),
+    ('106','Rishabh Bharadwaj','Computer Engineering','1','7.50'),
+    ('107','Virat Kohli','Computer Engineering','1','2.50'), 
+    ('108','Dhoni MS','Computer Engineering','1','7.50'), 
+    ('109','Ramesh Mehta','Computer Engineering','1','3.50'),
+    ('110','Rohit Sharma','Computer Engineering','1','9.50'); 
+   
+   
+create table faculty(
+	faculty_id int,
+    faculty_name varchar(255),
+    designation varchar(255),
+    department varchar(255)
+    );
+    
+insert into faculty (faculty_id, faculty_name, designation, department)
+values	
+	(111,"Rajendra Singh","HOD","AIML"),
+    (112,"Ramesh Joshi","HOD","Cyber"),
+    (113,"Rajesh Sharma","HOD","AIDS"),
+    (114,"Nitansh Gabbar","HOD","IEP");
+    
+create table course(
+	course_id int,
+    course_name varchar(255),
+    credits int,
+    department varchar(255)
+    );
+    
+select student_id, student_name from students;
+select distinct department from students;
+select * from students where semester=2;
+select count(*) as total_students from students;
+
+  
+
+use college_db;
+
+update students 
+set cgpa = 9.80
+where student_id = 102;
+
+
+update students
+set department = 'Electrical Engineering'
+where student_id = 102;
+
+
+update students
+set semester = 9
+where department = 'Computer Engineering';
+
+update students
+set semester = 7
+where department = 'Electrical Engineering';
+
+
+delete from students
+where student_id = 109;
+
+delete from students
+where cgpa<5.0;
+
+select * from students;
+
