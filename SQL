@@ -82,4 +82,26 @@ delete from students
 where cgpa<5.0;
 
 select * from students;
+use college_db;
 
+select * from  students order by cgpa desc;
+
+select * from students order by cgpa asc;
+
+select UPPER('Virat Kohli') as student_name from students;
+
+select lower('Virat Kohli') as student_name from students;
+
+select 'Virat Kohli', length('Virat Kohli') as name_length from students;
+
+select 'Virat Kohli', round(cgpa,1)as rounded_cgpa from students;
+
+select * from students order by 'Virat Kohli'asc;
+
+select 'Virat Kohli', substring('Virat Kohli', 1, 2) as
+first_three_characters from students;
+
+select current_date;
+
+select current_time;
+select now();
